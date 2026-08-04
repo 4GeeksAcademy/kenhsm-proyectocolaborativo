@@ -21,6 +21,10 @@
                         gold: '#b58a52',
                         cloud: '#faf8f4'
                     },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serifDisplay: ['"Cormorant Garamond"', 'serif']
+                    },
                     boxShadow: {
                         soft: '0 22px 45px rgba(30, 27, 24, 0.08)'
                     }
@@ -28,20 +32,32 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="/site.css">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Maison Élise",
+            "url": "https://example.com/",
+            "description": "Prototipo visual de e-commerce para una marca de moda francesa contemporánea.",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Maison Élise"
+            }
+        }
+    </script>
 </head>
-<body class="shell min-h-screen">
+<body class="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(217,184,160,0.18),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(102,114,95,0.16),transparent_24%),linear-gradient(180deg,#fcfbf8_0%,#f8f3ed_100%)] font-sans text-ink">
     <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <header class="glass-panel sticky top-4 z-20 rounded-[2rem] px-5 py-4 sm:px-6">
+        <header class="sticky top-4 z-20 rounded-[2rem] border border-white/55 bg-white/70 px-5 py-4 shadow-[0_18px_45px_rgba(43,34,25,0.08)] backdrop-blur-md sm:px-6">
             <nav class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between" aria-label="Principal">
                 <div class="flex items-center justify-between gap-4">
-                    <a href="/" class="brand-serif text-3xl font-semibold tracking-[0.18em] text-ink">M.ÉLISE</a>
-                    <button class="focus-ring rounded-full border border-black/10 px-4 py-2 text-sm font-semibold lg:hidden">Menú</button>
+                    <a href="/" class="font-serifDisplay text-3xl font-semibold tracking-[0.18em] text-ink">M.ÉLISE</a>
+                    <button class="rounded-full border border-black/10 px-4 py-2 text-sm font-semibold focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-olive/45 lg:hidden">Menú</button>
                 </div>
                 <form class="flex flex-1 items-center gap-3 rounded-full border border-black/10 bg-white/70 px-4 py-3 lg:max-w-xl" role="search">
                     <label for="search-home" class="sr-only">Buscar productos</label>
                     <svg aria-hidden="true" class="h-5 w-5 text-ink/50" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.5 3a5.5 5.5 0 104.08 9.187l3.116 3.117a1 1 0 001.414-1.414l-3.117-3.116A5.5 5.5 0 008.5 3zm-4 5.5a4 4 0 118 0 4 4 0 01-8 0z" clip-rule="evenodd"/></svg>
-                    <input id="search-home" class="focus-ring w-full border-none bg-transparent text-sm outline-none placeholder:text-ink/45" type="search" placeholder="Busca camisas de lino, zapatillas o accesorios">
+                    <input id="search-home" class="w-full border-none bg-transparent text-sm outline-none placeholder:text-ink/45 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-olive/45" type="search" placeholder="Busca camisas de lino, zapatillas o accesorios">
                 </form>
                 <div class="flex items-center gap-3 text-sm font-medium">
                     <a href="/catalogo/" class="rounded-full px-4 py-2 text-ink/80 transition hover:bg-white/70">Catálogo</a>
@@ -52,11 +68,11 @@
         </header>
 
         <main class="space-y-10 py-8 sm:py-10">
-            <section class="hero-spotlight overflow-hidden rounded-[2.5rem] border border-black/10 p-6 shadow-soft sm:p-10">
+            <section class="relative overflow-hidden rounded-[2.5rem] border border-black/10 bg-gradient-to-br from-sand via-[#fbf5ee] to-rose/35 p-6 shadow-soft sm:p-10">
                 <div class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
                     <div class="relative z-10 max-w-2xl space-y-6">
-                        <p class="mini-label text-olive">Colección otoño-invierno 2026</p>
-                        <h1 class="brand-serif text-5xl font-semibold leading-none text-ink sm:text-6xl lg:text-7xl">Moda francesa con siluetas limpias y carácter editorial.</h1>
+                        <p class="text-[0.72rem] uppercase tracking-[0.24em] text-olive">Colección otoño-invierno 2026</p>
+                        <h1 class="font-serifDisplay text-5xl font-semibold leading-none text-ink sm:text-6xl lg:text-7xl">Moda francesa con siluetas limpias y carácter editorial.</h1>
                         <p class="max-w-xl text-base leading-7 text-ink/75 sm:text-lg">Un prototipo de ecommerce pensado para una marca europea: navegación semántica, foco en producto y una estética sobria que prioriza conversión y marca.</p>
                         <div class="flex flex-wrap gap-3">
                             <a href="/catalogo/" class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white">Explorar catálogo</a>
@@ -64,25 +80,25 @@
                         </div>
                     </div>
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <article class="section-card rounded-[2rem] p-4">
+                        <article class="rounded-[2rem] border border-black/10 bg-white/80 p-4 shadow-[0_20px_45px_rgba(30,27,24,0.06)]">
                             <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80" alt="Abrigo estructurado en tono verde oliva" class="h-72 w-full rounded-[1.5rem] object-cover">
                             <div class="px-2 pb-2 pt-4">
-                                <p class="mini-label text-ink/50">Edición limitada</p>
-                                <h2 class="brand-serif text-3xl font-semibold">Abrigo Montaigne</h2>
+                                <p class="text-[0.72rem] uppercase tracking-[0.24em] text-ink/50">Edición limitada</p>
+                                <h2 class="font-serifDisplay text-3xl font-semibold">Abrigo Montaigne</h2>
                                 <p class="mt-2 text-sm text-ink/70">Capas térmicas, corte relajado y presencia escultórica.</p>
                             </div>
                         </article>
                         <div class="space-y-4">
-                            <article class="section-card rounded-[2rem] p-5">
-                                <p class="mini-label text-gold">Despachos express</p>
+                            <article class="rounded-[2rem] border border-black/10 bg-white/80 p-5 shadow-[0_20px_45px_rgba(30,27,24,0.06)]">
+                                <p class="text-[0.72rem] uppercase tracking-[0.24em] text-gold">Despachos express</p>
                                 <p class="mt-3 text-3xl font-semibold text-ink">48h en capitales europeas</p>
                             </article>
-                            <article class="section-card rounded-[2rem] p-5">
-                                <p class="mini-label text-olive">Materiales seleccionados</p>
+                            <article class="rounded-[2rem] border border-black/10 bg-white/80 p-5 shadow-[0_20px_45px_rgba(30,27,24,0.06)]">
+                                <p class="text-[0.72rem] uppercase tracking-[0.24em] text-olive">Materiales seleccionados</p>
                                 <p class="mt-3 text-lg leading-7 text-ink/75">Linos pesados, algodón peinado y mezclas técnicas con acabados premium.</p>
                             </article>
-                            <article class="section-card rounded-[2rem] p-5">
-                                <p class="mini-label text-ink/55">Atención personalizada</p>
+                            <article class="rounded-[2rem] border border-black/10 bg-white/80 p-5 shadow-[0_20px_45px_rgba(30,27,24,0.06)]">
+                                <p class="text-[0.72rem] uppercase tracking-[0.24em] text-ink/55">Atención personalizada</p>
                                 <p class="mt-3 text-lg leading-7 text-ink/75">Asesoría de talla y estilismo para guiar la compra.</p>
                             </article>
                         </div>
@@ -93,40 +109,40 @@
             <section class="space-y-5" aria-labelledby="new-arrivals">
                 <div class="flex items-end justify-between gap-4">
                     <div>
-                        <p class="mini-label text-olive">Selección curada</p>
-                        <h2 id="new-arrivals" class="brand-serif text-4xl font-semibold">Nuevos lanzamientos</h2>
+                        <p class="text-[0.72rem] uppercase tracking-[0.24em] text-olive">Selección curada</p>
+                        <h2 id="new-arrivals" class="font-serifDisplay text-4xl font-semibold">Nuevos lanzamientos</h2>
                     </div>
                     <a href="/catalogo/" class="text-sm font-semibold text-ink/70">Ver todo</a>
                 </div>
                 <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                    <article class="product-card section-card rounded-[2rem] p-4">
+                    <article class="rounded-[2rem] border border-black/10 bg-white/80 p-4 shadow-[0_20px_45px_rgba(30,27,24,0.06)] transition hover:-translate-y-1 hover:shadow-[0_22px_38px_rgba(30,27,24,0.12)]">
                         <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Camisa marfil de caída amplia" class="h-72 w-full rounded-[1.5rem] object-cover">
                         <div class="space-y-2 px-2 pb-2 pt-4">
-                            <h3 class="brand-serif text-2xl font-semibold">Camisa Lumière</h3>
+                            <h3 class="font-serifDisplay text-2xl font-semibold">Camisa Lumière</h3>
                             <p class="text-sm text-ink/65">Algodón satinado, estructura ligera y cuello abierto.</p>
                             <p class="text-sm font-semibold text-ink">€ 148</p>
                         </div>
                     </article>
-                    <article class="product-card section-card rounded-[2rem] p-4">
+                    <article class="rounded-[2rem] border border-black/10 bg-white/80 p-4 shadow-[0_20px_45px_rgba(30,27,24,0.06)] transition hover:-translate-y-1 hover:shadow-[0_22px_38px_rgba(30,27,24,0.12)]">
                         <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Pantalón sastre en tono camel" class="h-72 w-full rounded-[1.5rem] object-cover">
                         <div class="space-y-2 px-2 pb-2 pt-4">
-                            <h3 class="brand-serif text-2xl font-semibold">Pantalón Rivoli</h3>
+                            <h3 class="font-serifDisplay text-2xl font-semibold">Pantalón Rivoli</h3>
                             <p class="text-sm text-ink/65">Tiro medio, pinzas frontales y textura de lana fría.</p>
                             <p class="text-sm font-semibold text-ink">€ 172</p>
                         </div>
                     </article>
-                    <article class="product-card section-card rounded-[2rem] p-4">
+                    <article class="rounded-[2rem] border border-black/10 bg-white/80 p-4 shadow-[0_20px_45px_rgba(30,27,24,0.06)] transition hover:-translate-y-1 hover:shadow-[0_22px_38px_rgba(30,27,24,0.12)]">
                         <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80" alt="Chaqueta estructurada color arena" class="h-72 w-full rounded-[1.5rem] object-cover">
                         <div class="space-y-2 px-2 pb-2 pt-4">
-                            <h3 class="brand-serif text-2xl font-semibold">Chaqueta Palais</h3>
+                            <h3 class="font-serifDisplay text-2xl font-semibold">Chaqueta Palais</h3>
                             <p class="text-sm text-ink/65">Volumen limpio, hombro suave y forrería transpirable.</p>
                             <p class="text-sm font-semibold text-ink">€ 214</p>
                         </div>
                     </article>
-                    <article class="product-card section-card rounded-[2rem] p-4">
+                    <article class="rounded-[2rem] border border-black/10 bg-white/80 p-4 shadow-[0_20px_45px_rgba(30,27,24,0.06)] transition hover:-translate-y-1 hover:shadow-[0_22px_38px_rgba(30,27,24,0.12)]">
                         <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80" alt="Bolso pequeño con asa corta" class="h-72 w-full rounded-[1.5rem] object-cover">
                         <div class="space-y-2 px-2 pb-2 pt-4">
-                            <h3 class="brand-serif text-2xl font-semibold">Bolso Marais</h3>
+                            <h3 class="font-serifDisplay text-2xl font-semibold">Bolso Marais</h3>
                             <p class="text-sm text-ink/65">Cuero granulado, compartimentos internos y herraje dorado.</p>
                             <p class="text-sm font-semibold text-ink">€ 196</p>
                         </div>
@@ -137,26 +153,26 @@
             <section class="space-y-5" aria-labelledby="best-sellers">
                 <div class="flex items-end justify-between gap-4">
                     <div>
-                        <p class="mini-label text-gold">Favoritos de clientes</p>
-                        <h2 id="best-sellers" class="brand-serif text-4xl font-semibold">Más vendidos</h2>
+                        <p class="text-[0.72rem] uppercase tracking-[0.24em] text-gold">Favoritos de clientes</p>
+                        <h2 id="best-sellers" class="font-serifDisplay text-4xl font-semibold">Más vendidos</h2>
                     </div>
                     <a href="/producto/" class="text-sm font-semibold text-ink/70">Ir al detalle</a>
                 </div>
                 <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                    <article class="section-card rounded-[2rem] p-5"><p class="mini-label text-olive">01</p><h3 class="mt-4 brand-serif text-3xl font-semibold">Trench Belleville</h3><p class="mt-2 text-sm leading-7 text-ink/70">Impermeable liviano para clima de transición con silueta envolvente.</p><p class="mt-4 text-sm font-semibold text-ink">€ 268</p></article>
-                    <article class="section-card rounded-[2rem] p-5"><p class="mini-label text-olive">02</p><h3 class="mt-4 brand-serif text-3xl font-semibold">Polo Saint-Honoré</h3><p class="mt-2 text-sm leading-7 text-ink/70">Tejido fino con tacto seco y ajuste relajado para uso diario premium.</p><p class="mt-4 text-sm font-semibold text-ink">€ 119</p></article>
-                    <article class="section-card rounded-[2rem] p-5"><p class="mini-label text-olive">03</p><h3 class="mt-4 brand-serif text-3xl font-semibold">Sneaker Opéra</h3><p class="mt-2 text-sm leading-7 text-ink/70">Base técnica, suela flexible y perfil elegante para movilidad urbana.</p><p class="mt-4 text-sm font-semibold text-ink">€ 182</p></article>
-                    <article class="section-card rounded-[2rem] p-5"><p class="mini-label text-olive">04</p><h3 class="mt-4 brand-serif text-3xl font-semibold">Bufanda Vendôme</h3><p class="mt-2 text-sm leading-7 text-ink/70">Lana merino con caída fluida y paleta neutra para capas versátiles.</p><p class="mt-4 text-sm font-semibold text-ink">€ 94</p></article>
+                    <article class="rounded-[2rem] border border-black/10 bg-white/80 p-5 shadow-[0_20px_45px_rgba(30,27,24,0.06)]"><p class="text-[0.72rem] uppercase tracking-[0.24em] text-olive">01</p><h3 class="mt-4 font-serifDisplay text-3xl font-semibold">Trench Belleville</h3><p class="mt-2 text-sm leading-7 text-ink/70">Impermeable liviano para clima de transición con silueta envolvente.</p><p class="mt-4 text-sm font-semibold text-ink">€ 268</p></article>
+                    <article class="rounded-[2rem] border border-black/10 bg-white/80 p-5 shadow-[0_20px_45px_rgba(30,27,24,0.06)]"><p class="text-[0.72rem] uppercase tracking-[0.24em] text-olive">02</p><h3 class="mt-4 font-serifDisplay text-3xl font-semibold">Polo Saint-Honoré</h3><p class="mt-2 text-sm leading-7 text-ink/70">Tejido fino con tacto seco y ajuste relajado para uso diario premium.</p><p class="mt-4 text-sm font-semibold text-ink">€ 119</p></article>
+                    <article class="rounded-[2rem] border border-black/10 bg-white/80 p-5 shadow-[0_20px_45px_rgba(30,27,24,0.06)]"><p class="text-[0.72rem] uppercase tracking-[0.24em] text-olive">03</p><h3 class="mt-4 font-serifDisplay text-3xl font-semibold">Sneaker Opéra</h3><p class="mt-2 text-sm leading-7 text-ink/70">Base técnica, suela flexible y perfil elegante para movilidad urbana.</p><p class="mt-4 text-sm font-semibold text-ink">€ 182</p></article>
+                    <article class="rounded-[2rem] border border-black/10 bg-white/80 p-5 shadow-[0_20px_45px_rgba(30,27,24,0.06)]"><p class="text-[0.72rem] uppercase tracking-[0.24em] text-olive">04</p><h3 class="mt-4 font-serifDisplay text-3xl font-semibold">Bufanda Vendôme</h3><p class="mt-2 text-sm leading-7 text-ink/70">Lana merino con caída fluida y paleta neutra para capas versátiles.</p><p class="mt-4 text-sm font-semibold text-ink">€ 94</p></article>
                 </div>
             </section>
         </main>
 
-        <footer class="section-card mb-6 rounded-[2.5rem] px-6 py-8 sm:px-8">
+        <footer class="mb-6 rounded-[2.5rem] border border-black/10 bg-white/80 px-6 py-8 shadow-[0_20px_45px_rgba(30,27,24,0.06)] sm:px-8">
             <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
-                <div><p class="brand-serif text-3xl font-semibold">Maison Élise</p><p class="mt-3 text-sm leading-7 text-ink/70">Prototipo visual para una tienda online de moda francesa con arquitectura de información clara y experiencia responsive.</p></div>
-                <div><h2 class="mini-label text-ink/55">Categorías</h2><ul class="mt-4 space-y-3 text-sm text-ink/75"><li><a href="/catalogo/" class="hover:text-ink">Calzado</a></li><li><a href="/catalogo/" class="hover:text-ink">Camisas</a></li><li><a href="/catalogo/" class="hover:text-ink">Pantalones</a></li><li><a href="/catalogo/" class="hover:text-ink">Accesorios</a></li></ul></div>
-                <div><h2 class="mini-label text-ink/55">Legal</h2><ul class="mt-4 space-y-3 text-sm text-ink/75"><li><a href="#" class="hover:text-ink">Términos y condiciones</a></li><li><a href="#" class="hover:text-ink">Política de privacidad</a></li><li><a href="#" class="hover:text-ink">Sobre la marca</a></li></ul></div>
-                <div><h2 class="mini-label text-ink/55">Contacto</h2><ul class="mt-4 space-y-3 text-sm text-ink/75"><li>bonjour@maisonelise.fr</li><li>+33 1 80 24 56 10</li><li>Rue des Archives 18, Paris</li></ul></div>
+                <div><p class="font-serifDisplay text-3xl font-semibold">Maison Élise</p><p class="mt-3 text-sm leading-7 text-ink/70">Prototipo visual para una tienda online de moda francesa con arquitectura de información clara y experiencia responsive.</p></div>
+                <div><h2 class="text-[0.72rem] uppercase tracking-[0.24em] text-ink/55">Categorías</h2><ul class="mt-4 space-y-3 text-sm text-ink/75"><li><a href="/catalogo/" class="hover:text-ink">Calzado</a></li><li><a href="/catalogo/" class="hover:text-ink">Camisas</a></li><li><a href="/catalogo/" class="hover:text-ink">Pantalones</a></li><li><a href="/catalogo/" class="hover:text-ink">Accesorios</a></li></ul></div>
+                <div><h2 class="text-[0.72rem] uppercase tracking-[0.24em] text-ink/55">Legal</h2><ul class="mt-4 space-y-3 text-sm text-ink/75"><li><a href="#" class="hover:text-ink">Términos y condiciones</a></li><li><a href="#" class="hover:text-ink">Política de privacidad</a></li><li><a href="#" class="hover:text-ink">Sobre la marca</a></li></ul></div>
+                <div><h2 class="text-[0.72rem] uppercase tracking-[0.24em] text-ink/55">Contacto</h2><ul class="mt-4 space-y-3 text-sm text-ink/75"><li>bonjour@maisonelise.fr</li><li>+33 1 80 24 56 10</li><li>Rue des Archives 18, Paris</li></ul></div>
             </div>
         </footer>
     </div>
