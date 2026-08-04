@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo Maison Élise con filtros por categoría y talla, organizado en una rejilla responsive de 20 productos.">
+    <title>Catálogo | Maison Élise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#1e1b18',
+                        sand: '#f5efe6',
+                        rose: '#d9b8a0',
+                        olive: '#66725f',
+                        gold: '#b58a52',
+                        cloud: '#faf8f4'
+                    },
+                    boxShadow: {
+                        soft: '0 22px 45px rgba(30, 27, 24, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body class="shell min-h-screen">
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <header class="glass-panel sticky top-4 z-20 rounded-[2rem] px-5 py-4 sm:px-6">
+            <nav class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between" aria-label="Principal">
+                <div class="flex items-center justify-between gap-4">
+                    <a href="/" class="brand-serif text-3xl font-semibold tracking-[0.18em] text-ink">M.ÉLISE</a>
+                    <button class="focus-ring rounded-full border border-black/10 px-4 py-2 text-sm font-semibold lg:hidden">Menú</button>
+                </div>
+                <form class="flex flex-1 items-center gap-3 rounded-full border border-black/10 bg-white/70 px-4 py-3 lg:max-w-xl" role="search">
+                    <label for="search-catalog" class="sr-only">Buscar en catálogo</label>
+                    <svg aria-hidden="true" class="h-5 w-5 text-ink/50" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.5 3a5.5 5.5 0 104.08 9.187l3.116 3.117a1 1 0 001.414-1.414l-3.117-3.116A5.5 5.5 0 008.5 3zm-4 5.5a4 4 0 118 0 4 4 0 01-8 0z" clip-rule="evenodd"/></svg>
+                    <input id="search-catalog" class="focus-ring w-full border-none bg-transparent text-sm outline-none placeholder:text-ink/45" type="search" placeholder="Busca por nombre o referencia">
+                </form>
+                <div class="flex items-center gap-3 text-sm font-medium">
+                    <a href="/catalogo/" class="rounded-full bg-white/70 px-4 py-2 text-ink">Catálogo</a>
+                    <a href="/carrito/" class="rounded-full px-4 py-2 text-ink/80 transition hover:bg-white/70">Carrito</a>
+                    <a href="/checkout/" class="rounded-full border border-black/10 bg-ink px-4 py-2 text-white">Mi cuenta</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="space-y-8 py-8 sm:py-10">
+            <section class="section-card rounded-[2.5rem] p-6 sm:p-8">
+                <div class="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+                    <div class="max-w-2xl">
+                        <p class="mini-label text-olive">Catálogo completo</p>
+                        <h1 class="brand-serif text-5xl font-semibold text-ink">Prendas y accesorios seleccionados para un armario europeo contemporáneo.</h1>
+                    </div>
+                    <p class="max-w-xl text-sm leading-7 text-ink/70">Vista de referencia con 20 productos visibles, filtros superiores y rejilla optimizada para escritorio, tablet y móvil.</p>
+                </div>
+            </section>
+
+            <section class="glass-panel rounded-[2rem] p-5 sm:p-6" aria-labelledby="filters-title">
+                <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                    <div>
+                        <p class="mini-label text-gold">Filtrar</p>
+                        <h2 id="filters-title" class="brand-serif text-3xl font-semibold">Encuentra la silueta adecuada</h2>
+                    </div>
+                    <form class="grid gap-4 sm:grid-cols-2 lg:min-w-[28rem]">
+                        <div>
+                            <label for="category" class="mb-2 block text-sm font-semibold text-ink/70">Categoría</label>
+                            <select id="category" class="focus-ring w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 text-sm">
+                                <option>Todas</option>
+                                <option>Calzado</option>
+                                <option>Camisas</option>
+                                <option>Pantalones</option>
+                                <option>Accesorios</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="size" class="mb-2 block text-sm font-semibold text-ink/70">Talla</label>
+                            <select id="size" class="focus-ring w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 text-sm">
+                                <option>Todas</option>
+                                <option>XS</option>
+                                <option>S</option>
+                                <option>M</option>
+                                <option>L</option>
+                                <option>XL</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section aria-labelledby="catalog-grid" class="space-y-5">
+                <div class="flex items-center justify-between">
+                    <h2 id="catalog-grid" class="brand-serif text-3xl font-semibold">20 productos visibles</h2>
+                    <p class="text-sm text-ink/60">Grid 4 × 5 en escritorio</p>
+                </div>
+                <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80" alt="Abrigo Montaigne en verde oliva" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Abrigo Montaigne</h3><p class="text-sm text-ink/65">Calzado</p><p class="text-sm font-semibold text-ink">€ 248</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Camisa Lumière en marfil" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Camisa Lumière</h3><p class="text-sm text-ink/65">Camisas</p><p class="text-sm font-semibold text-ink">€ 148</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Pantalón Rivoli en camel" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Pantalón Rivoli</h3><p class="text-sm text-ink/65">Pantalones</p><p class="text-sm font-semibold text-ink">€ 172</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80" alt="Chaqueta Palais color arena" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Chaqueta Palais</h3><p class="text-sm text-ink/65">Camisas</p><p class="text-sm font-semibold text-ink">€ 214</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80" alt="Bolso Marais de cuero" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Bolso Marais</h3><p class="text-sm text-ink/65">Accesorios</p><p class="text-sm font-semibold text-ink">€ 196</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80" alt="Top Arlette satinado" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Top Arlette</h3><p class="text-sm text-ink/65">Camisas</p><p class="text-sm font-semibold text-ink">€ 132</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80" alt="Pantalón Étoile amplio" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Pantalón Étoile</h3><p class="text-sm text-ink/65">Pantalones</p><p class="text-sm font-semibold text-ink">€ 184</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Mocasín Louvre en piel" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Mocasín Louvre</h3><p class="text-sm text-ink/65">Calzado</p><p class="text-sm font-semibold text-ink">€ 218</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?auto=format&fit=crop&w=900&q=80" alt="Falda Sèvres plisada" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Falda Sèvres</h3><p class="text-sm text-ink/65">Pantalones</p><p class="text-sm font-semibold text-ink">€ 154</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80" alt="Blazer Tuileries cruzado" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Blazer Tuileries</h3><p class="text-sm text-ink/65">Camisas</p><p class="text-sm font-semibold text-ink">€ 236</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="Cinturón Madeleine con hebilla dorada" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Cinturón Madeleine</h3><p class="text-sm text-ink/65">Accesorios</p><p class="text-sm font-semibold text-ink">€ 96</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Sneaker Opéra minimalista" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Sneaker Opéra</h3><p class="text-sm text-ink/65">Calzado</p><p class="text-sm font-semibold text-ink">€ 182</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Vestido Orsay de línea recta" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Vestido Orsay</h3><p class="text-sm text-ink/65">Camisas</p><p class="text-sm font-semibold text-ink">€ 204</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=900&q=80" alt="Bufanda Vendôme en lana" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Bufanda Vendôme</h3><p class="text-sm text-ink/65">Accesorios</p><p class="text-sm font-semibold text-ink">€ 94</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="Parka Bastille impermeable" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Parka Bastille</h3><p class="text-sm text-ink/65">Camisas</p><p class="text-sm font-semibold text-ink">€ 276</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80" alt="Botín Garnier de suela ligera" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Botín Garnier</h3><p class="text-sm text-ink/65">Calzado</p><p class="text-sm font-semibold text-ink">€ 232</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80" alt="Cartera Rivage compacta" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Cartera Rivage</h3><p class="text-sm text-ink/65">Accesorios</p><p class="text-sm font-semibold text-ink">€ 88</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80" alt="Camisa Bellevue oversize" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Camisa Bellevue</h3><p class="text-sm text-ink/65">Camisas</p><p class="text-sm font-semibold text-ink">€ 144</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Pantalón Concorde recto" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Pantalón Concorde</h3><p class="text-sm text-ink/65">Pantalones</p><p class="text-sm font-semibold text-ink">€ 164</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=900&q=80" alt="Derby Saint-Germain en cuero negro" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Derby Saint-Germain</h3><p class="text-sm text-ink/65">Calzado</p><p class="text-sm font-semibold text-ink">€ 246</p></div></article>
+                    <article class="product-card section-card rounded-[2rem] p-4"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80" alt="Bolso Pigalle mediano" class="h-72 w-full rounded-[1.5rem] object-cover"><div class="space-y-2 px-2 pb-2 pt-4"><h3 class="brand-serif text-2xl font-semibold">Bolso Pigalle</h3><p class="text-sm text-ink/65">Accesorios</p><p class="text-sm font-semibold text-ink">€ 212</p></div></article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="section-card mb-6 rounded-[2.5rem] px-6 py-8 sm:px-8">
+            <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+                <div><p class="brand-serif text-3xl font-semibold">Maison Élise</p><p class="mt-3 text-sm leading-7 text-ink/70">Catálogo editorial con estructura semántica, filtros visibles y foco en exploración rápida.</p></div>
+                <div><h2 class="mini-label text-ink/55">Categorías</h2><ul class="mt-4 space-y-3 text-sm text-ink/75"><li><a href="/catalogo/" class="hover:text-ink">Calzado</a></li><li><a href="/catalogo/" class="hover:text-ink">Camisas</a></li><li><a href="/catalogo/" class="hover:text-ink">Pantalones</a></li><li><a href="/catalogo/" class="hover:text-ink">Accesorios</a></li></ul></div>
+                <div><h2 class="mini-label text-ink/55">Legal</h2><ul class="mt-4 space-y-3 text-sm text-ink/75"><li><a href="#" class="hover:text-ink">Términos y condiciones</a></li><li><a href="#" class="hover:text-ink">Política de privacidad</a></li><li><a href="#" class="hover:text-ink">Sobre la marca</a></li></ul></div>
+                <div><h2 class="mini-label text-ink/55">Contacto</h2><ul class="mt-4 space-y-3 text-sm text-ink/75"><li>bonjour@maisonelise.fr</li><li>+33 1 80 24 56 10</li><li>Rue des Archives 18, Paris</li></ul></div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

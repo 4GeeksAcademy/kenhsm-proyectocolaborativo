@@ -1,44 +1,22 @@
-# HTML Hello
+content = """# 🛍️ Prototipo de Tienda Online - Marca de Ropa Francesa
 
-El boilerplate más básico para cualquier estudiante de 4Geeks Academy, empieza tu primer sitio web desde cero.
+## 📖 Sobre el Proyecto
+Estás trabajando en un pequeño equipo de desarrollo dentro de una consultora y acaba de llegar un nuevo proyecto: una reconocida marca de ropa con sede en Francia quiere un prototipo visual y funcional para su próxima tienda online. 
 
-> Tienes un video tutorial sobre [cómo usar esta plantilla para crear tu primer sitio web aquí](https://youtu.be/dfbDCMu_p-0).
+Ha llegado el momento de brillar. La consultora armó un equipo para el proyecto y te asignó a ti.
 
-## ¿Qué hacer a continuación?
+## 🎯 Requisitos del Cliente
+El cliente ha sido claro con los requisitos fundamentales para este desarrollo:
+* **SEO bien trabajado:** Estructura semántica correcta, contenido indexable y aplicación de buenas prácticas para el posicionamiento.
+* **Diseño moderno y consistente:** Una interfaz de usuario atractiva, elegante y acorde a una marca de moda europea.
+* **Responsive completo:** Adaptabilidad perfecta y fluida en dispositivos móviles, tablets y de escritorio.
 
-Crea un archivo `index.html` con [la estructura básica de HTML](https://4geeks.com/es/lesson/what-is-html-learn-html-es#estructura-de-pgina) y ve el resultado en vivo corriendo un servidor web utilizando el siguiente comando:
+## 🖥️ Vistas Principales del Prototipo
+Antes de avanzar al desarrollo completo, se requiere la entrega de un prototipo funcional que incluya al menos las siguientes 5 vistas:
 
-```bash
-$ pip3 install flask && python3 server.py
-```
-
-- Puedes crear tantos archivos HTML cómo desees.
-- También puedes crear archivos CSS e importarlos en tu página web utilizando una etiqueta `<link>` ubicándola entre las etiquetas `<head></head>`, de la siguiente manera:
-
-```html
-<head>
-  ...
-  <link rel="stylesheet" type="text/css" href="styles.css">
-  ...
-</head>
-```
-
-- Si deseas usar Tailwind CSS, agrégalo de forma opcional mediante el CDN oficial de Tailwind CSS v4 dentro del mismo `<head>`:
-
-```html
-<head>
-  ...
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" type="text/css" href="styles.css">
-  ...
-</head>
-```
-
-
-## Agradecimientos
-
-Esta y otras plantillas son utilizadas para [aprender a programar](https://4geeksacademy.com/es/aprender-a-programar/aprender-a-programar-desde-cero) por parte de los alumnos de 4Geeks Academy [Coding Bootcamp](https://4geeksacademy.com/us/coding-bootcamp). 
-
-Realizado por [Alejandro Sánchez](https://twitter.com/alesanchezr) y muchos otros contribuyentes. 
-
-Conoce más sobre nuestros [Cursos de Programación](https://4geeksacademy.com/es/curso-de-programacion-desde-cero/?lang=es) para convertirte en [Full Stack Developer](https://4geeksacademy.com/es/desarrollador-full-stack/desarrollador-full-stack), o nuestro [Data Science Bootcamp](https://4geeksacademy.com/es/coding-bootcamps/curso-datascience-machine-learning).
+1. **Home (Inicio):** Presentación de la marca, colecciones destacadas y navegación principal.
+2. **Catálogo:** Listado de prendas con opciones de filtrado y visualización rápida.
+3. **Vista de Producto:** Detalles específicos de una prenda, galería de imágenes, selección de talla/color y botón de añadir al carrito.
+4. **Carrito:** Resumen de las prendas seleccionadas, modificación de cantidades y subtotal.
+5. **Formulario de Pago (Checkout):** Pasos finales para la recolección de datos de envío y facturación.
+"""
